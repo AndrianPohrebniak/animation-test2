@@ -15,7 +15,7 @@ export const useNodeTracking = (nodeIds: string[], dependencyTrigger: any) => {
 
                 // We use fixed offset calculations instead of relative to whole screen
                 // because our parent container might be sticky
-                const parent = el.closest('.phase-content');
+                const parent = el.closest('.phase-content') || el.closest('.tracker-container');
                 const parentRect = parent ? parent.getBoundingClientRect() : { left: 0, top: 0 };
 
                 // Calculate center relative to its container

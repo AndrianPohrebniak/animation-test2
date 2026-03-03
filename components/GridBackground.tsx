@@ -33,6 +33,7 @@ export const GridBackground: React.FC = () => {
   }, []);
 
   // Animation State
+  const [canShowNewWay, setCanShowNewWay] = useState(false);
   const [isNewWay, setIsNewWay] = useState(false);
   const [canShowHowItWorks, setCanShowHowItWorks] = useState(false);
   const [isHowItWorks, setIsHowItWorks] = useState(false);
@@ -40,17 +41,17 @@ export const GridBackground: React.FC = () => {
   // Scroll Tracking
   const { scrollYProgress } = useScroll();
 
-  const stateRef = useRef({ isNewWay, canShowHowItWorks, isHowItWorks });
+  const stateRef = useRef({ canShowNewWay, isNewWay, canShowHowItWorks, isHowItWorks });
   const scrollRef = useRef(0);
   const lastScrollPos = useRef(0);
 
   useEffect(() => {
-    stateRef.current = { isNewWay, canShowHowItWorks, isHowItWorks };
-  }, [isNewWay, canShowHowItWorks, isHowItWorks]);
+    stateRef.current = { canShowNewWay, isNewWay, canShowHowItWorks, isHowItWorks };
+  }, [canShowNewWay, isNewWay, canShowHowItWorks, isHowItWorks]);
   // Track X,Y element positions inside the parent DOM wrapper
   const positions = useNodeTracking([
-    'node-1', 'node-2', 'node-3', 'node-4', 'node-5', 'node-6', 'node-7', 'blue-exit'
-  ], isNewWay);
+    'node-1', 'node-2', 'node-3', 'node-4', 'node-5', 'node-6', 'node-7', 'blue-exit', 'node-8', 'node-9', 'node-10'
+  ], isNewWay + "-" + isHowItWorks);
 
 
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
@@ -60,7 +61,7 @@ export const GridBackground: React.FC = () => {
     scrollRef.current = latest;
 
     if (isScrollingDown) {
-      if (latest > 0.25 && !stateRef.current.isNewWay) {
+      if (latest > 0.60 && stateRef.current.canShowNewWay && !stateRef.current.isNewWay) {
         setIsNewWay(true);
       }
 
@@ -85,11 +86,16 @@ export const GridBackground: React.FC = () => {
   useEffect(() => {
     // Just arbitrarily triggering the 'redLength' visibility simulation for Phase 1
     const t = setTimeout(() => setRedActive(true), 100);
-    return () => clearTimeout(t);
+    // Trigger Phase 2 unlock after Phase 1 animation completes (approx 6.5s)
+    const t2 = setTimeout(() => setCanShowNewWay(true), 6500);
+    return () => {
+      clearTimeout(t);
+      clearTimeout(t2);
+    };
   }, []);
 
-  const w = isMobile ? "100%" : 1440;
-  const h = isMobile ? "100vh" : 600;
+  const w = isMobile ? "100%" : "100%";
+  const h = isMobile ? "100vh" : "100vh";
 
   // Red node delays
   const d1 = 1.5, d2 = 3.0, d3 = 4.5;
@@ -106,7 +112,7 @@ export const GridBackground: React.FC = () => {
           margin: "0 auto",
         }}
       >
-        <div className="relative w-full h-full flex items-center justify-center">
+        <div className="relative w-full h-full flex items-center justify-center tracker-container">
 
           <BackgroundLayer
             width={isMobile ? 360 : 1200}
@@ -122,6 +128,8 @@ export const GridBackground: React.FC = () => {
               isNewWay={isNewWay}
               redActive={redActive}
               isMobile={isMobile}
+              isHowItWorks={isHowItWorks}
+              renderPhase={12}
             />
 
             <div className="flex flex-col md:flex-row items-center justify-center w-full h-full md:gap-[50px] gap-8 p-4">
@@ -163,7 +171,19 @@ export const GridBackground: React.FC = () => {
 
           </div>
 
-          {isHowItWorks && <Phase3Items layout={{ isMobile }} isMobile={isMobile} />}
+          {isHowItWorks && (
+            <div className="absolute inset-0 pointer-events-none z-20">
+              <Phase3Items layout={{ isMobile }} isMobile={isMobile} />
+              <NativeLines
+                positions={positions}
+                isNewWay={isNewWay}
+                redActive={redActive}
+                isMobile={isMobile}
+                isHowItWorks={isHowItWorks}
+                renderPhase={3}
+              />
+            </div>
+          )}
 
         </div>
       </div>

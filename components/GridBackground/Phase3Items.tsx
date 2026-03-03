@@ -23,29 +23,11 @@ export const Phase3Items: React.FC<Phase3ItemsProps> = ({
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5 }}
         >
-            <svg className="absolute inset-0 w-full h-full pointer-events-none" style={{ zIndex: 1 }}>
-                <motion.path
-                    d={isMobile ? `M ${width / 2} 0 L ${width / 2} ${height}` : `M 0 ${dCenterY} L 1200 ${dCenterY}`}
-                    stroke="#12B8DF"
-                    strokeWidth="1.5"
-                    fill="none"
-                    initial={{ pathLength: 0, opacity: 1 }}
-                    animate={{
-                        pathLength: [0, 1, 1],
-                        opacity: [1, 1, 0]
-                    }}
-                    transition={{
-                        duration: 3,
-                        times: [0, 0.8, 1],
-                        ease: "linear"
-                    }}
-                />
-            </svg>
-
             <motion.div
                 className="relative flex-shrink-0"
                 style={{ width: 70, height: 70, zIndex: 10 }}
             >
+                <div id="node-8" className="absolute left-[13px] top-[13px] w-[44px] h-[44px] pointer-events-none" />
                 <div className="relative w-full h-full">
                     <motion.div
                         className="absolute inset-0"
@@ -83,6 +65,7 @@ export const Phase3Items: React.FC<Phase3ItemsProps> = ({
                 className="relative flex-shrink-0"
                 style={{ width: 70, height: 70, zIndex: 10 }}
             >
+                <div id="node-9" className="absolute left-[13px] top-[13px] w-[44px] h-[44px] pointer-events-none" />
                 <div className="relative w-full h-full">
                     <motion.div
                         className="absolute inset-0"
@@ -120,6 +103,7 @@ export const Phase3Items: React.FC<Phase3ItemsProps> = ({
                 className="relative flex-shrink-0"
                 style={{ width: 70, height: 70, zIndex: 10 }}
             >
+                <div id="node-10" className="absolute left-[13px] top-[13px] w-[44px] h-[44px] pointer-events-none" />
                 <div className="relative w-full h-full">
                     <motion.div
                         className="absolute inset-0"

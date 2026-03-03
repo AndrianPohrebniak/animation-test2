@@ -6,9 +6,11 @@ interface NativeLinesProps {
     isNewWay: boolean;
     redActive: boolean;
     isMobile: boolean;
+    isHowItWorks?: boolean;
+    renderPhase?: 12 | 3;
 }
 
-export const NativeLines: React.FC<NativeLinesProps> = ({ positions, isNewWay, redActive, isMobile }) => {
+export const NativeLines: React.FC<NativeLinesProps> = ({ positions, isNewWay, redActive, isMobile, isHowItWorks, renderPhase }) => {
     // Safe lookup for positions
     const getPos = (id: string, anchor: 'center' | 'top' | 'bottom' | 'left' | 'right') => {
         const pos = positions[id];
@@ -139,90 +141,122 @@ export const NativeLines: React.FC<NativeLinesProps> = ({ positions, isNewWay, r
     return (
         <svg className="absolute inset-0 w-full h-full pointer-events-none" style={{ zIndex: 10 }}>
 
-            {/* Phase 1 (Red) */}
-            {redActive && (
+            {(!renderPhase || renderPhase === 12) && (
                 <>
-                    <motion.path
-                        d={!isNewWay ? buildSmoothPath('node-1', 'node-2', isMobile ? 'bottom' : 'right', isMobile ? 'top' : 'left') : buildGridPath('node-1', 'node-2', isMobile ? 'bottom' : 'right', isMobile ? 'top' : 'left', isMobile ? 30 : 50)}
-                        stroke="#CB5A53" strokeWidth="1.5" fill="none"
-                        initial={{ pathLength: 0 }}
-                        animate={{ pathLength: 1 }}
-                        transition={{ duration: 1.0, delay: 0.5, ease: "easeInOut" }}
-                    />
-                    <motion.path d={buildStraightPath('node-2', 'node-3', isMobile ? 'bottom' : 'right', isMobile ? 'top' : 'left')} stroke="#CB5A53" strokeWidth="1.5" fill="none"
-                        initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.0, delay: 2.0, ease: "easeInOut" }} />
-                    <motion.path d={buildStraightPath('node-3', 'node-4', isMobile ? 'bottom' : 'right', isMobile ? 'top' : 'left')} stroke="#CB5A53" strokeWidth="1.5" fill="none"
-                        initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.0, delay: 3.5, ease: "easeInOut" }} />
+                    {/* Phase 1 (Red) */}
+                    {redActive && (
+                        <>
+                            <motion.path
+                                d={!isNewWay ? buildGridPath('node-1', 'node-2', isMobile ? 'bottom' : 'right', isMobile ? 'top' : 'left', isMobile ? 30 : 50,) : buildGridPath('node-1', 'node-2', isMobile ? 'bottom' : 'right', isMobile ? 'top' : 'left', isMobile ? 30 : 50)}
+                                stroke="#CB5A53" strokeWidth="1.5" fill="none"
+                                initial={{ pathLength: 0 }}
+                                animate={{ pathLength: 1 }}
+                                transition={{ duration: 1.0, delay: 0.5, ease: "easeInOut" }}
+                            />
+                            <motion.path d={buildStraightPath('node-2', 'node-3', isMobile ? 'bottom' : 'right', isMobile ? 'top' : 'left')} stroke="#CB5A53" strokeWidth="1.5" fill="none"
+                                initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.0, delay: 2.0, ease: "easeInOut" }} />
+                            <motion.path d={buildStraightPath('node-3', 'node-4', isMobile ? 'bottom' : 'right', isMobile ? 'top' : 'left')} stroke="#CB5A53" strokeWidth="1.5" fill="none"
+                                initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.0, delay: 3.5, ease: "easeInOut" }} />
 
-                    {/* Loop Back for Red */}
+                            {/* Loop Back for Red */}
 
-                    <motion.path
-                        d={buildGridPath(
-                            'node-4',
-                            'node-1',
-                            isMobile ? 'bottom' : 'right',
-                            isMobile ? 'left' : 'bottom',
-                            isMobile ? 100 : 80
-                        )}
-                        stroke="#CB5A53" strokeWidth="1.5" fill="none"
-                        strokeDasharray="10, 5"
-                        initial={{ pathLength: 0, }}
-                        animate={{ pathLength: 1, }}
-                        transition={{ duration: 1.5, delay: 5.0, ease: "easeInOut" }}
-                    />
-                    {/* Arrow for Red */}
+                            <motion.path
+                                d={buildGridPath(
+                                    'node-4',
+                                    'node-1',
+                                    isMobile ? 'bottom' : 'right',
+                                    isMobile ? 'left' : 'bottom',
+                                    isMobile ? 100 : 80
+                                )}
+                                stroke="#CB5A53" strokeWidth="1.5" fill="none"
+                                strokeDasharray="10, 5"
+                                initial={{ pathLength: 0, }}
+                                animate={{ pathLength: 1, }}
+                                transition={{ duration: 1.5, delay: 5.0, ease: "easeInOut" }}
+                            />
 
-                    <motion.path
-                        d="M -6,-6 L 6,0 L -6,6 Z" // A simple triangle shape
-                        fill="#CB5A53"
-                        initial={{ offsetDistance: "0%", }}
-                        animate={{ offsetDistance: "100%", }}
-                        transition={{ duration: 1.5, delay: 5.0, ease: "easeInOut" }}
-                        style={{
-                            offsetPath: `path("${buildGridPath(
-                                'node-4',
-                                'node-1',
-                                isMobile ? 'bottom' : 'right',
-                                isMobile ? 'left' : 'bottom',
-                                isMobile ? 100 : 80
-                            )}")`, offsetRotate: "auto"
-                        }}
-                    />
+                        </>
+                    )}
+
+                    {/* Phase 2 (Blue) */}
+                    {isNewWay && (
+                        <>
+                            <motion.path
+                                d={buildGridPath('node-1', 'node-5', isMobile ? 'bottom' : 'right', isMobile ? 'top' : 'left', isMobile ? 30 : 50)}
+                                stroke="#1897C2" strokeWidth="1.5" fill="none"
+                                initial={{ pathLength: 0 }}
+                                animate={{ pathLength: 1 }}
+                                transition={{ duration: 1.0, delay: 0.5, ease: "easeInOut" }}
+                            />
+                            <motion.path d={buildStraightPath('node-5', 'node-6', isMobile ? 'bottom' : 'right', isMobile ? 'top' : 'left')} stroke="#1897C2" strokeWidth="1.5" fill="none"
+                                initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.0, delay: 2.0, ease: "easeInOut" }} />
+                            <motion.path d={buildStraightPath('node-6', 'node-7', isMobile ? 'bottom' : 'right', isMobile ? 'top' : 'left')} stroke="#1897C2" strokeWidth="1.5" fill="none"
+                                initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.0, delay: 3.5, ease: "easeInOut" }} />
+
+                            {/* Exit Path */}
+                            <motion.path
+                                d={isMobile
+                                    ? roundedPath([
+                                        { x: getPos('node-7', 'bottom').x, y: getPos('node-7', 'bottom').y },
+                                        { x: getPos('node-7', 'bottom').x, y: getPos('node-7', 'bottom').y + 25 },
+                                        { x: window.innerWidth / 2, y: getPos('node-7', 'bottom').y + 25 },
+                                        { x: getPos('node-1', 'bottom').x, y: window.innerHeight }
+                                    ])
+                                    : roundedPath([
+                                        { x: getPos('node-7', 'right').x, y: getPos('node-7', 'right').y },
+                                        { x: getPos('node-7', 'right').x + 30, y: getPos('node-7', 'right').y },
+                                        { x: getPos('node-7', 'right').x + 30, y: getPos('node-1', 'right').y },
+                                        { x: window.innerWidth, y: getPos('node-1', 'right').y }
+                                    ])
+                                }
+                                stroke="#1897C2" strokeWidth="1.5" fill="none"
+                                initial={{ pathLength: 0 }}
+                                animate={{ pathLength: 1 }}
+                                transition={{ duration: 1.5, delay: 5.0, ease: "easeInOut" }}
+                            />
+                        </>
+                    )}
                 </>
             )}
 
-            {/* Phase 2 (Blue) */}
-            {isNewWay && (
-                <>
-                    <motion.path
-                        d={buildGridPath('node-1', 'node-5', isMobile ? 'bottom' : 'right', isMobile ? 'top' : 'left', isMobile ? 30 : 50)}
-                        stroke="#1897C2" strokeWidth="1.5" fill="none"
-                        initial={{ pathLength: 0 }}
-                        animate={{ pathLength: 1 }}
-                        transition={{ duration: 1.0, delay: 0.5, ease: "easeInOut" }}
-                    />
-                    <motion.path d={buildStraightPath('node-5', 'node-6', isMobile ? 'bottom' : 'right', isMobile ? 'top' : 'left')} stroke="#1897C2" strokeWidth="1.5" fill="none"
-                        initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.0, delay: 2.0, ease: "easeInOut" }} />
-                    <motion.path d={buildStraightPath('node-6', 'node-7', isMobile ? 'bottom' : 'right', isMobile ? 'top' : 'left')} stroke="#1897C2" strokeWidth="1.5" fill="none"
-                        initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.0, delay: 3.5, ease: "easeInOut" }} />
-
-                    {/* Exit Path */}
+            {(!renderPhase || renderPhase === 3) && isHowItWorks && getPos('node-8', 'center').x !== 0 && (
+                <motion.g
+                    initial={{ opacity: 1, }}
+                    animate={{ opacity: 0, }}
+                    transition={{ duration: 1.5, delay: 3.0, ease: "easeOut" }}
+                >
+                    {/* Node 8 Entry */}
                     <motion.path
                         d={isMobile
-                            ? `M ${getPos('node-7', 'bottom').x} ${getPos('node-7', 'bottom').y} L ${getPos('node-7', 'bottom').x} 1200`
-                            : roundedPath([
-                                { x: getPos('node-7', 'right').x, y: getPos('node-7', 'right').y },
-                                { x: getPos('node-7', 'right').x + 30, y: getPos('node-7', 'right').y },
-                                { x: getPos('node-7', 'right').x + 30, y: getPos('node-1', 'right').y },
-                                { x: window.innerWidth, y: getPos('node-1', 'right').y }
-                            ])
+                            ? `M ${getPos('node-8', 'top').x} 0 L ${getPos('node-8', 'top').x} ${getPos('node-8', 'top').y}`
+                            : `M 0 ${getPos('node-8', 'left').y} L ${getPos('node-8', 'left').x} ${getPos('node-8', 'left').y}`
                         }
-                        stroke="#1897C2" strokeWidth="1.5" fill="none"
+                        stroke="#12B8DF" strokeWidth="1.5" fill="none"
+                        initial={{ pathLength: 0, }}
+                        animate={{ pathLength: 1, }}
+                        transition={{ duration: 0.75, delay: 0, ease: "linear" }}
+                    />
+
+                    {/* Node 8 -> 9 */}
+                    <motion.path
+                        d={buildStraightPath('node-8', 'node-9', isMobile ? 'bottom' : 'right', isMobile ? 'top' : 'left')}
+                        stroke="#12B8DF" strokeWidth="1.5" fill="none"
                         initial={{ pathLength: 0 }}
                         animate={{ pathLength: 1 }}
-                        transition={{ duration: 1.5, delay: 5.0, ease: "easeInOut" }}
+                        transition={{ duration: 0.75, delay: 0.75, ease: "linear" }}
                     />
-                </>
+
+                    {/* Node 9 -> 10 */}
+                    <motion.path
+                        d={buildStraightPath('node-9', 'node-10', isMobile ? 'bottom' : 'right', isMobile ? 'top' : 'left')}
+                        stroke="#12B8DF" strokeWidth="1.5" fill="none"
+                        initial={{ pathLength: 0 }}
+                        animate={{ pathLength: 1 }}
+                        transition={{ duration: 0.75, delay: 1.5, ease: "linear" }}
+                    />
+
+
+                </motion.g>
             )}
         </svg>
     );

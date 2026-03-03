@@ -6,15 +6,14 @@ interface IconProps extends React.SVGProps<SVGSVGElement> {
 }
 
 export const ScanIcon: React.FC<IconProps> = ({ isActive, ...props }) => {
-    const color = isActive ? "#EFA13A" : "#151618"; // Guessing the active color, matching user pattern
+    const color = isActive ? "#12b8dfff" : "#151618"; // Guessing the active color, matching user pattern
     return (
         <IconBox {...props}>
-            <path d="M25 24H21V28" stroke={color} strokeWidth="1.5" strokeLinejoin="round" fill="none" />
-            <path d="M45 24H49V28" stroke={color} strokeWidth="1.5" strokeLinejoin="round" fill="none" />
-            <path d="M25 42H21V38" stroke={color} strokeWidth="1.5" strokeLinejoin="round" fill="none" />
-            <path d="M45 42H49V38" stroke={color} strokeWidth="1.5" strokeLinejoin="round" fill="none" />
-            <circle cx="35" cy="33" r="6" stroke={color} strokeWidth="1.5" fill="none" />
-            <path d="M35 23V25 M35 41V43 M25 33H27 M43 33H45" stroke={color} strokeWidth="1.5" strokeLinejoin="round" fill="none" />
+            <path d="M43 37C43 38.861 43 39.7916 42.6985 40.5235C42.2924 41.5094 41.5094 42.2924 40.5235 42.6985C39.7916 43 38.8644 43 37.01 43H37M37 25C38.861 25 39.7916 25 40.5235 25.3015C41.5094 25.7076 42.2924 26.4906 42.6985 27.4765C43 28.2084 43 29.1356 43 30.99V31M25 31C25 29.139 25 28.2084 25.3015 27.4765C25.7076 26.4906 26.4906 25.7076 27.4765 25.3015C28.2084 25 29.1356 25 30.99 25H31M31 43C29.139 43 28.2084 43 27.4765 42.6985C26.4906 42.2924 25.7076 41.5094 25.3015 40.5235C25 39.7916 25 38.8644 25 37.01V37M34 32.25C32.8402 32.25 32 31.3546 32 30.25C32 29.1454 32.8402 28.25 34 28.25C35.1598 28.25 36 29.1454 36 30.25C36 31.3546 35.1598 32.25 34 32.25ZM32.4155 39.75H35.5845C37.5278 39.75 38.728 37.6301 37.7283 35.9638C37.2764 35.2107 36.4627 34.75 35.5845 34.75H32.4155C31.5373 34.75 30.7236 35.2107 30.2717 35.9638C29.272 37.6301 30.4722 39.75 32.4155 39.75Z" stroke={color} strokeWidth="1.5" strokeLinejoin="round" fill="none" />
         </IconBox>
     );
 };
+
+
+
+

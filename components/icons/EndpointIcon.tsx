@@ -6,14 +6,12 @@ interface IconProps extends React.SVGProps<SVGSVGElement> {
 }
 
 export const EndpointIcon: React.FC<IconProps> = ({ isActive, ...props }) => {
-    const color = isActive ? "#28BA43" : "#151618"; // A green color for active DB or endpoint server
+    const color = isActive ? "#12b8dfff" : "#151618"; // A green color for active DB or endpoint server
     return (
         <IconBox {...props}>
-            <rect x="23" y="19" width="24" height="28" rx="3" stroke={color} strokeWidth="1.5" fill="none" strokeLinejoin="round" />
-            <path d="M23 28H47 M23 37H47" stroke={color} strokeWidth="1.5" strokeLinejoin="round" fill="none" />
-            <circle cx="28" cy="23.5" r="1.5" fill={color} />
-            <circle cx="28" cy="32.5" r="1.5" fill={color} />
-            <circle cx="28" cy="41.5" r="1.5" fill={color} />
+            <path d="M27.238 35.1144C26.4047 34.9847 25.988 34.9199 25.8727 34.6886C25.8371 34.6171 25.8191 34.5381 25.8203 34.4582C25.8241 34.1998 26.1716 33.961 26.8667 33.4833L37.669 26.0598C38.7185 25.3385 39.2432 24.9779 39.5065 25.1085C39.5863 25.1481 39.654 25.2082 39.7028 25.2828C39.8636 25.5287 39.5676 26.0924 38.9755 27.2199L36.6317 31.6836C36.4123 32.1016 36.3026 32.3105 36.3491 32.4958C36.364 32.555 36.3896 32.6109 36.4246 32.6608C36.5342 32.8173 36.7641 32.871 37.2237 32.9784L40.8677 33.8301C41.6653 34.0165 42.0641 34.1097 42.1628 34.3453C42.1933 34.4183 42.2061 34.4974 42.2001 34.5763C42.1808 34.831 41.8317 35.0452 41.1335 35.4736L30.2076 42.1769C29.1617 42.8185 28.6387 43.1394 28.3838 42.9987C28.3065 42.956 28.2418 42.8936 28.1964 42.8177C28.0469 42.5679 28.3492 42.034 28.9538 40.9663L31.2187 36.9662C31.4756 36.5126 31.604 36.2858 31.5522 36.0891C31.5358 36.0266 31.5074 35.968 31.4686 35.9163C31.3465 35.7536 31.089 35.7136 30.574 35.6334L27.238 35.1144Z" stroke={color} strokeWidth="1.5" strokeLinejoin="round" fill="none" />
+
         </IconBox>
     );
 };
+
