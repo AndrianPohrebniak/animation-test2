@@ -1,5 +1,5 @@
 import React from "react";
-import { motion } from "framer-motion";
+
 import { UserIcon } from "../icons/UserIcon";
 import { ScanIcon } from "../icons/ScanIcon";
 import { EndpointIcon } from "../icons/EndpointIcon";
@@ -17,40 +17,26 @@ export const Phase3Items: React.FC<Phase3ItemsProps> = ({
     const dCenterY = 300;
 
     return (
-        <motion.div
-            className="absolute inset-0 w-full h-full flex flex-col md:flex-row items-center justify-center gap-[130px] md:gap-[230px]"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5 }}
+        <div
+            className="absolute inset-0 w-full h-full flex flex-col md:flex-row items-center justify-center gap-[130px] md:gap-[230px] phase3-fade"
+            style={{ opacity: 0 }}
         >
-            <motion.div
+            <div
                 className="relative flex-shrink-0"
                 style={{ width: 70, height: 70, zIndex: 10 }}
             >
                 <div id="node-8" className="absolute left-[13px] top-[13px] w-[44px] h-[44px] pointer-events-none" />
                 <div className="relative w-full h-full">
-                    <motion.div
-                        className="absolute inset-0"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: [0, 1, 1, 0] }}
-                        transition={{ duration: 0.75, times: [0, 0.4, 0.999, 1], delay: 0, ease: "linear" }}
-                    >
+                    <div className="absolute inset-0 target-node-8-inactive" style={{ opacity: 0 }}>
                         <UserIcon isActive={false} className="absolute inset-0" />
-                    </motion.div>
-                    <motion.div
-                        className="absolute inset-0"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ duration: 0, delay: 0.75 }}
-                    >
+                    </div>
+                    <div className="absolute inset-0 target-node-8-active" style={{ opacity: 0 }}>
                         <UserIcon isActive={true} className="absolute inset-0" />
-                    </motion.div>
+                    </div>
                 </div>
-                <motion.div
-                    className={`absolute flex ${isMobile ? 'flex-row items-center justify-between w-[300px] -left-[115px] top-0 h-full' : 'flex-col left-[10px] top-[75px] w-[400px]'}`}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: 0.8, ease: "easeOut" }}
+                <div
+                    className={`absolute flex ${isMobile ? 'flex-row items-center justify-between w-[300px] -left-[115px] top-0 h-full' : 'flex-col left-[10px] top-[75px] w-[400px]'} target-node-8-text`}
+                    style={{ opacity: 0, transform: 'translateY(10px)' }}
                 >
                     <h2 className={`font-['Manrope'] font-extralight text-[#E7E7D7] leading-tight ${isMobile ? 'text-[24px] w-[100px] text-right pr-4' : 'text-[36px] mb-2'}`}>
                         User / Agent
@@ -58,37 +44,25 @@ export const Phase3Items: React.FC<Phase3ItemsProps> = ({
                     <p className={`font-aeonik text-[#6E695A] leading-tight ${isMobile ? 'text-[12px] w-[100px] text-left pl-4' : 'text-[14px]'}`}>
                         Knocks on the door
                     </p>
-                </motion.div>
-            </motion.div>
+                </div>
+            </div>
 
-            <motion.div
+            <div
                 className="relative flex-shrink-0"
                 style={{ width: 70, height: 70, zIndex: 10 }}
             >
                 <div id="node-9" className="absolute left-[13px] top-[13px] w-[44px] h-[44px] pointer-events-none" />
                 <div className="relative w-full h-full">
-                    <motion.div
-                        className="absolute inset-0"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: [0, 1, 1, 0] }}
-                        transition={{ duration: 1.3, times: [0, 0.23, 0.999, 1], delay: 0.2, ease: "linear" }}
-                    >
+                    <div className="absolute inset-0 target-node-9-inactive" style={{ opacity: 0 }}>
                         <ScanIcon isActive={false} className="absolute inset-0" />
-                    </motion.div>
-                    <motion.div
-                        className="absolute inset-0"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ duration: 0, delay: 1.5 }}
-                    >
+                    </div>
+                    <div className="absolute inset-0 target-node-9-active" style={{ opacity: 0 }}>
                         <ScanIcon isActive={true} className="absolute inset-0" />
-                    </motion.div>
+                    </div>
                 </div>
-                <motion.div
-                    className={`absolute flex ${isMobile ? 'flex-row items-center justify-between w-[300px] -left-[115px] top-0 h-full' : 'flex-col left-[10px] top-[75px] w-[400px]'}`}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: 1.55, ease: "easeOut" }}
+                <div
+                    className={`absolute flex ${isMobile ? 'flex-row items-center justify-between w-[300px] -left-[115px] top-0 h-full' : 'flex-col left-[10px] top-[75px] w-[400px]'} target-node-9-text`}
+                    style={{ opacity: 0, transform: 'translateY(10px)' }}
                 >
                     <h2 className={`font-['Manrope'] font-extralight text-[#E7E7D7] leading-tight ${isMobile ? 'text-[24px] w-[100px] text-right pr-4' : 'text-[36px] mb-2'}`}>
                         Layr8
@@ -96,37 +70,25 @@ export const Phase3Items: React.FC<Phase3ItemsProps> = ({
                     <p className={`font-aeonik text-[#6E695A] leading-tight ${isMobile ? 'text-[12px] w-[100px] text-left pl-4' : 'text-[14px]'}`}>
                         Checks identity, opens door
                     </p>
-                </motion.div>
-            </motion.div>
+                </div>
+            </div>
 
-            <motion.div
+            <div
                 className="relative flex-shrink-0"
                 style={{ width: 70, height: 70, zIndex: 10 }}
             >
                 <div id="node-10" className="absolute left-[13px] top-[13px] w-[44px] h-[44px] pointer-events-none" />
                 <div className="relative w-full h-full">
-                    <motion.div
-                        className="absolute inset-0"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: [0, 1, 1, 0] }}
-                        transition={{ duration: 1.85, times: [0, 0.16, 0.999, 1], delay: 0.4, ease: "linear" }}
-                    >
+                    <div className="absolute inset-0 target-node-10-inactive" style={{ opacity: 0 }}>
                         <EndpointIcon isActive={false} className="absolute inset-0" />
-                    </motion.div>
-                    <motion.div
-                        className="absolute inset-0"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ duration: 0, delay: 2.25 }}
-                    >
+                    </div>
+                    <div className="absolute inset-0 target-node-10-active" style={{ opacity: 0 }}>
                         <EndpointIcon isActive={true} className="absolute inset-0" />
-                    </motion.div>
+                    </div>
                 </div>
-                <motion.div
-                    className={`absolute flex ${isMobile ? 'flex-row items-center justify-between w-[300px] -left-[115px] top-0 h-full' : 'flex-col left-[10px] top-[75px] w-[400px]'}`}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: 2.3, ease: "easeOut" }}
+                <div
+                    className={`absolute flex ${isMobile ? 'flex-row items-center justify-between w-[300px] -left-[115px] top-0 h-full' : 'flex-col left-[10px] top-[75px] w-[400px]'} target-node-10-text`}
+                    style={{ opacity: 0, transform: 'translateY(10px)' }}
                 >
                     <h2 className={`font-['Manrope'] font-extralight text-[#E7E7D7] leading-tight ${isMobile ? 'text-[24px] w-[100px] text-right pr-4' : 'text-[36px] mb-2'}`}>
                         Your APIs
@@ -134,8 +96,8 @@ export const Phase3Items: React.FC<Phase3ItemsProps> = ({
                     <p className={`font-aeonik text-[#6E695A] leading-tight ${isMobile ? 'text-[12px] w-[100px] text-left pl-4' : 'text-[14px]'}`}>
                         REST, MCP, any endpoint
                     </p>
-                </motion.div>
-            </motion.div>
-        </motion.div>
+                </div>
+            </div>
+        </div >
     );
 };
